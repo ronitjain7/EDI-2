@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* ─────────────────────── Design Tokens ─────────────────────── */
+:root {
+  --bg-void:        #020810;
+  --bg-deep:        #060f1e;
+  --bg-surface:     #0b1a2e;
+
+  --glass-fill:     rgba(11, 26, 46, 0.6);
+  --glass-border:   rgba(96, 165, 250, 0.12);
+  --glass-shine:    rgba(255, 255, 255, 0.06);
+
+  --accent-blue:    #3b82f6;
+  --accent-cyan:    #06b6d4;
+  --accent-teal:    #14b8a6;
+  --accent-amber:   #f59e0b;
+  --accent-rose:    #f43f5e;
+
+  --text-primary:   #f0f6ff;
+  --text-secondary: #7da4cc;
+  --text-muted:     #3d5a73;
+
+  --font-display:   'Instrument Serif', Georgia, serif;
+  --font-ui:        'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:      'IBM Plex Mono', 'Courier New', monospace;
+}
+
+/* ─────────────────────── Base ─────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────── Glass Utilities ─────────────────────── */
+.glass {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-shine {
+  background: linear-gradient(135deg, var(--glass-shine) 0%, transparent 50%);
+}
+
+.glass-teal {
+  border-color: rgba(20, 184, 166, 0.25);
+  box-shadow: 0 0 30px rgba(20, 184, 166, 0.08), inset 0 1px 0 rgba(20, 184, 166, 0.1);
+}
+
+.glass-blue {
+  border-color: rgba(59, 130, 246, 0.25);
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.08), inset 0 1px 0 rgba(59, 130, 246, 0.1);
+}
+
+.glass-rose {
+  border-color: rgba(244, 63, 94, 0.3);
+  box-shadow: 0 0 30px rgba(244, 63, 94, 0.1), inset 0 1px 0 rgba(244, 63, 94, 0.1);
+}
+
+.glass-amber {
+  border-color: rgba(245, 158, 11, 0.3);
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.08), inset 0 1px 0 rgba(245, 158, 11, 0.1);
+}
+
+/* ─────────────────────── Typography ─────────────────────── */
+.font-display  { font-family: var(--font-display); }
+.font-ui       { font-family: var(--font-ui); }
+.font-mono     { font-family: var(--font-mono); }
+
+/* ─────────────────────── Buttons ─────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--accent-blue);
+  color: #fff;
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background: #2563eb;
+  box-shadow: 0 0 24px rgba(59, 130, 246, 0.5), 0 4px 16px rgba(0,0,0,0.3);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 27px;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 15px;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.btn-ghost:hover {
+  border-color: rgba(96, 165, 250, 0.3);
+  color: var(--text-primary);
+  background: var(--glass-fill);
+}
+
+/* ─────────────────────── Inputs ─────────────────────── */
+.glass-input {
+  background: rgba(11, 26, 46, 0.8);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  padding: 10px 14px;
+  width: 100%;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.glass-input:focus {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+.glass-input::placeholder { color: var(--text-muted); }
+.glass-input option { background: var(--bg-deep); }
+
+/* ─────────────────────── Animations ─────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes pulse-shadow {
+  0%, 100% { box-shadow: 0 20px 60px rgba(20, 184, 166, 0.15); }
+  50%       { box-shadow: 0 20px 80px rgba(20, 184, 166, 0.3); }
+}
+@keyframes orb-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(40px, -60px) scale(1.1); }
+  66%  { transform: translate(-30px, 30px) scale(0.9); }
+}
+@keyframes orb-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(-50px, 40px) scale(1.08); }
+  66%  { transform: translate(60px, -20px) scale(0.92); }
+}
+@keyframes orb-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(30px, 50px) scale(1.05); }
+}
+@keyframes scan-sweep {
+  0%   { top: 0%; opacity: 1; }
+  90%  { top: 100%; opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes dash-draw {
+  from { stroke-dashoffset: 300; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+.float-card {
+  animation: float 4s ease-in-out infinite, pulse-shadow 4s ease-in-out infinite;
+}
+.orb-1 { animation: orb-drift-1 18s ease-in-out infinite; }
+.orb-2 { animation: orb-drift-2 22s ease-in-out infinite; }
+.orb-3 { animation: orb-drift-3 15s ease-in-out infinite; }
+.scan-line { animation: scan-sweep 2s ease-in-out infinite; }
+.shimmer-bg {
+  background: linear-gradient(90deg, var(--bg-surface) 25%, rgba(59,130,246,0.08) 50%, var(--bg-surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+.spin-slow { animation: spin-slow 3s linear infinite; }
+
+/* ─────────────────────── Scrollbar ─────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* ─────────────────────── Reduced Motion ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .float-card, .orb-1, .orb-2, .orb-3, .scan-line, .shimmer-bg, .spin-slow {
+    animation: none !important;
+  }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* ─────────────────────── Risk Colors ─────────────────────── */
+.risk-low    { color: var(--accent-teal); }
+.risk-mod    { color: var(--accent-amber); }
+.risk-high   { color: var(--accent-rose); }
+
+.risk-badge-low  { background: rgba(20,184,166,0.15); color: var(--accent-teal); border: 1px solid rgba(20,184,166,0.3); }
+.risk-badge-mod  { background: rgba(245,158,11,0.15); color: var(--accent-amber); border: 1px solid rgba(245,158,11,0.3); }
+.risk-badge-high { background: rgba(244,63,94,0.15);  color: var(--accent-rose);  border: 1px solid rgba(244,63,94,0.3); }
+
+/* ─────────────────────── Section Layout ─────────────────────── */
+.section { padding: 96px 24px; position: relative; }
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* ─────────────────────── Card Hover ─────────────────────── */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.4), 0 0 30px rgba(59,130,246,0.12);
+  border-color: rgba(96,165,250,0.25);
+}
+
+/* ─────────────────────── Hex Grid BG ─────────────────────── */
+.hex-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%233b82f6' stroke-width='0.5' stroke-opacity='0.06'%3E%3Cpath d='M30 0l30 17.32v34.64L30 69.28 0 51.96V17.32z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ─────────────────────── Tag / Pill ─────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  background: rgba(59,130,246,0.1);
+  border: 1px solid rgba(59,130,246,0.25);
+  color: var(--accent-cyan);
+}
+
+/* Left accent bar on cards */
+.card-accent-low  { border-left: 3px solid var(--accent-teal); }
+.card-accent-mod  { border-left: 3px solid var(--accent-amber); }
+.card-accent-high { border-left: 3px solid var(--accent-rose); }

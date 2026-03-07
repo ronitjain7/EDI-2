@@ -1,0 +1,36 @@
+# Environment variables — NEVER commit this
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+*.pkl
+*.pth
+
+# IDE
+.vscode/
+.idea/
+
+# Outputs
+outputs/
+
+# Node.js
+node_modules/
+frontend/dist/
+frontend/.env
+
+# Large datasets and images (not suitable for GitHub)
+PH2Dataset/
+images/
+sample.jpg
+*.jpg
+*.jpeg
+*.png
+*.bmp

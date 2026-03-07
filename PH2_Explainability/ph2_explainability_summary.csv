@@ -1,0 +1,4 @@
+image_id,model_prediction,ph2_label,match
+IMD002,nv,bkl,False
+IMD003,nv,nv,True
+IMD006,nv,bkl,False
